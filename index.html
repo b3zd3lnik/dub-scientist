@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<!--
+   ______                            __
+  / ____/___  ____ ___  ____  __  __/ /____  _____
+ / /   / __ \/ __ `__ \/ __ \/ / / / __/ _ \/ ___/
+/ /___/ /_/ / / / / / / /_/ / /_/ / /_/  __/ /
+\____/\____/_/ /_/ /_/ .___/\__,_/\__/\___/_/
+                    /_/
+        Created with Perplexity Computer
+        https://www.perplexity.ai/computer
+-->
+<meta name="generator" content="Perplexity Computer">
+<meta name="author" content="Perplexity Computer">
+<meta property="og:see_also" content="https://www.perplexity.ai/computer">
+<link rel="author" href="https://www.perplexity.ai/computer">
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DUB SCIENTIST — Mixing Station</title>
+<link href="https://api.fontshare.com/v2/css?f[]=general-sans@400,500,600,700&f[]=clash-grotesk@400,500,600,700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="./base.css">
+<link rel="stylesheet" href="./style.css">
+</head>
+<body>
+
+<!-- SVG Defs for filters and patterns -->
+<svg width="0" height="0" aria-hidden="true">
+  <defs>
+    <filter id="grain">
+      <feTurbulence type="fractalNoise" baseFrequency="0.75" numOctaves="3" stitchTiles="stitch"/>
+      <feColorMatrix type="saturate" values="0"/>
+      <feBlend in="SourceGraphic" mode="multiply"/>
+    </filter>
+    <filter id="glow">
+      <feGaussianBlur stdDeviation="4" result="blur"/>
+      <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+  </defs>
+</svg>
+
+<div class="grain-overlay"></div>
+
+<header class="header">
+  <div class="header-left">
+    <svg class="logo" viewBox="0 0 48 48" width="40" height="40" fill="none" aria-label="Dub Scientist Logo">
+      <circle cx="24" cy="24" r="22" stroke="currentColor" stroke-width="1.5" opacity="0.6"/>
+      <circle cx="24" cy="24" r="16" stroke="currentColor" stroke-width="1" opacity="0.4"/>
+      <circle cx="24" cy="24" r="10" stroke="currentColor" stroke-width="0.8" opacity="0.3"/>
+      <circle cx="24" cy="24" r="4" fill="currentColor" opacity="0.8"/>
+      <path d="M24 2 L24 6 M24 42 L24 46 M2 24 L6 24 M42 24 L46 24" stroke="currentColor" stroke-width="1" opacity="0.3"/>
+    </svg>
+    <div class="header-title">
+      <h1>DUB SCIENTIST</h1>
+      <span class="header-sub">Mixing Station</span>
+    </div>
+  </div>
+  <div class="header-right">
+    <div class="transport-display">
+      <span class="bpm-display" id="bpmDisplay">140 BPM</span>
+      <span class="status-dot" id="statusDot"></span>
+    </div>
+  </div>
+</header>
+
+<main class="main">
+
+  <!-- Transport Controls -->
+  <section class="transport">
+    <button class="btn-transport btn-play" id="btnPlay" aria-label="Play">
+      <svg viewBox="0 0 24 24" width="28" height="28" fill="currentColor">
+        <polygon points="6,3 20,12 6,21"/>
+      </svg>
+    </button>
+    <button class="btn-transport btn-stop" id="btnStop" aria-label="Stop">
+      <svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor">
+        <rect x="4" y="4" width="16" height="16" rx="2"/>
+      </svg>
+    </button>
+    <div class="bpm-control">
+      <label for="bpmSlider">TEMPO</label>
+      <input type="range" id="bpmSlider" min="60" max="180" value="140" step="1">
+      <span class="bpm-value" id="bpmValue">140</span>
+    </div>
+    <div class="pattern-selector">
+      <label>RIDDIM</label>
+      <div class="pattern-buttons">
+        <button class="btn-pattern active" data-pattern="one-drop">One Drop</button>
+        <button class="btn-pattern" data-pattern="steppers">Steppers</button>
+        <button class="btn-pattern" data-pattern="rockers">Rockers</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Echo Visualization -->
+  <section class="echo-chamber" id="echoChamber">
+    <canvas id="echoCanvas" aria-label="Echo and delay visualization"></canvas>
+    <div class="echo-label">ECHO CHAMBER</div>
+  </section>
+
+  <!-- Channel Strips -->
+  <section class="mixer">
+    <div class="channel" data-channel="kick">
+      <div class="channel-label">KICK</div>
+      <div class="vu-meter"><div class="vu-fill" id="vuKick"></div></div>
+      <input type="range" class="fader" orient="vertical" min="0" max="100" value="80" data-param="volume">
+      <div class="send-knobs">
+        <div class="knob-group">
+          <div class="knob" data-param="delay-send" data-channel="kick"><div class="knob-indicator"></div></div>
+          <span>DLY</span>
+        </div>
+        <div class="knob-group">
+          <div class="knob" data-param="reverb-send" data-channel="kick"><div class="knob-indicator"></div></div>
+          <span>RVB</span>
+        </div>
+      </div>
+      <button class="btn-mute" data-channel="kick">M</button>
+    </div>
+
+    <div class="channel" data-channel="snare">
+      <div class="channel-label">SNARE</div>
+      <div class="vu-meter"><div class="vu-fill" id="vuSnare"></div></div>
+      <input type="range" class="fader" orient="vertical" min="0" max="100" value="75" data-param="volume">
+      <div class="send-knobs">
+        <div class="knob-group">
+          <div class="knob" data-param="delay-send" data-channel="snare"><div class="knob-indicator"></div></div>
+          <span>DLY</span>
+        </div>
+        <div class="knob-group">
+          <div class="knob" data-param="reverb-send" data-channel="snare"><div class="knob-indicator"></div></div>
+          <span>RVB</span>
+        </div>
+      </div>
+      <button class="btn-mute" data-channel="snare">M</button>
+    </div>
+
+    <div class="channel" data-channel="hihat">
+      <div class="channel-label">HI-HAT</div>
+      <div class="vu-meter"><div class="vu-fill" id="vuHihat"></div></div>
+      <input type="range" class="fader" orient="vertical" min="0" max="100" value="60" data-param="volume">
+      <div class="send-knobs">
+        <div class="knob-group">
+          <div class="knob" data-param="delay-send" data-channel="hihat"><div class="knob-indicator"></div></div>
+          <span>DLY</span>
+        </div>
+        <div class="knob-group">
+          <div class="knob" data-param="reverb-send" data-channel="hihat"><div class="knob-indicator"></div></div>
+          <span>RVB</span>
+        </div>
+      </div>
+      <button class="btn-mute" data-channel="hihat">M</button>
+    </div>
+
+    <div class="channel" data-channel="rimshot">
+      <div class="channel-label">RIM</div>
+      <div class="vu-meter"><div class="vu-fill" id="vuRimshot"></div></div>
+      <input type="range" class="fader" orient="vertical" min="0" max="100" value="55" data-param="volume">
+      <div class="send-knobs">
+        <div class="knob-group">
+          <div class="knob" data-param="delay-send" data-channel="rimshot"><div class="knob-indicator"></div></div>
+          <span>DLY</span>
+        </div>
+        <div class="knob-group">
+          <div class="knob" data-param="reverb-send" data-channel="rimshot"><div class="knob-indicator"></div></div>
+          <span>RVB</span>
+        </div>
+      </div>
+      <button class="btn-mute" data-channel="rimshot">M</button>
+    </div>
+
+    <div class="channel-divider"></div>
+
+    <div class="channel" data-channel="bass">
+      <div class="channel-label">BASS</div>
+      <div class="vu-meter"><div class="vu-fill" id="vuBass"></div></div>
+      <input type="range" class="fader" orient="vertical" min="0" max="100" value="85" data-param="volume">
+      <div class="send-knobs">
+        <div class="knob-group">
+          <div class="knob" data-param="delay-send" data-channel="bass"><div class="knob-indicator"></div></div>
+          <span>DLY</span>
+        </div>
+        <div class="knob-group">
+          <div class="knob" data-param="reverb-send" data-channel="bass"><div class="knob-indicator"></div></div>
+          <span>RVB</span>
+        </div>
+      </div>
+      <button class="btn-mute" data-channel="bass">M</button>
+    </div>
+
+    <div class="channel" data-channel="organ">
+      <div class="channel-label">ORGAN</div>
+      <div class="vu-meter"><div class="vu-fill" id="vuOrgan"></div></div>
+      <input type="range" class="fader" orient="vertical" min="0" max="100" value="50" data-param="volume">
+      <div class="send-knobs">
+        <div class="knob-group">
+          <div class="knob" data-param="delay-send" data-channel="organ"><div class="knob-indicator"></div></div>
+          <span>DLY</span>
+        </div>
+        <div class="knob-group">
+          <div class="knob" data-param="reverb-send" data-channel="organ"><div class="knob-indicator"></div></div>
+          <span>RVB</span>
+        </div>
+      </div>
+      <button class="btn-mute" data-channel="organ">M</button>
+    </div>
+
+    <div class="channel" data-channel="guitar">
+      <div class="channel-label">GUITAR</div>
+      <div class="vu-meter"><div class="vu-fill" id="vuGuitar"></div></div>
+      <input type="range" class="fader" orient="vertical" min="0" max="100" value="55" data-param="volume">
+      <div class="send-knobs">
+        <div class="knob-group">
+          <div class="knob" data-param="delay-send" data-channel="guitar"><div class="knob-indicator"></div></div>
+          <span>DLY</span>
+        </div>
+        <div class="knob-group">
+          <div class="knob" data-param="reverb-send" data-channel="guitar"><div class="knob-indicator"></div></div>
+          <span>RVB</span>
+        </div>
+      </div>
+      <button class="btn-mute" data-channel="guitar">M</button>
+    </div>
+
+    <div class="channel" data-channel="horn">
+      <div class="channel-label">HORN</div>
+      <div class="vu-meter"><div class="vu-fill" id="vuHorn"></div></div>
+      <input type="range" class="fader" orient="vertical" min="0" max="100" value="45" data-param="volume">
+      <div class="send-knobs">
+        <div class="knob-group">
+          <div class="knob" data-param="delay-send" data-channel="horn"><div class="knob-indicator"></div></div>
+          <span>DLY</span>
+        </div>
+        <div class="knob-group">
+          <div class="knob" data-param="reverb-send" data-channel="horn"><div class="knob-indicator"></div></div>
+          <span>RVB</span>
+        </div>
+      </div>
+      <button class="btn-mute" data-channel="horn">M</button>
+    </div>
+  </section>
+
+  <!-- Effects Section -->
+  <section class="effects">
+    <div class="effect-unit" id="delayUnit">
+      <div class="effect-header">
+        <span class="effect-led" id="delayLed"></span>
+        <h3>TAPE DELAY</h3>
+      </div>
+      <div class="effect-controls">
+        <div class="knob-group large">
+          <div class="knob large" data-param="delay-time" id="knobDelayTime"><div class="knob-indicator"></div></div>
+          <span>TIME</span>
+        </div>
+        <div class="knob-group large">
+          <div class="knob large" data-param="delay-feedback" id="knobDelayFeedback"><div class="knob-indicator"></div></div>
+          <span>FEEDBACK</span>
+        </div>
+        <div class="knob-group large">
+          <div class="knob large" data-param="delay-filter" id="knobDelayFilter"><div class="knob-indicator"></div></div>
+          <span>TONE</span>
+        </div>
+        <div class="knob-group large">
+          <div class="knob large" data-param="delay-wet" id="knobDelayWet"><div class="knob-indicator"></div></div>
+          <span>WET</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="effect-unit" id="reverbUnit">
+      <div class="effect-header">
+        <span class="effect-led" id="reverbLed"></span>
+        <h3>SPRING REVERB</h3>
+      </div>
+      <div class="effect-controls">
+        <div class="knob-group large">
+          <div class="knob large" data-param="reverb-decay" id="knobReverbDecay"><div class="knob-indicator"></div></div>
+          <span>DECAY</span>
+        </div>
+        <div class="knob-group large">
+          <div class="knob large" data-param="reverb-damping" id="knobReverbDamping"><div class="knob-indicator"></div></div>
+          <span>DAMP</span>
+        </div>
+        <div class="knob-group large">
+          <div class="knob large" data-param="reverb-wet" id="knobReverbWet"><div class="knob-indicator"></div></div>
+          <span>WET</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="effect-unit" id="filterUnit">
+      <div class="effect-header">
+        <span class="effect-led" id="filterLed"></span>
+        <h3>HIGH-PASS FILTER</h3>
+      </div>
+      <div class="effect-controls">
+        <div class="knob-group large">
+          <div class="knob large" data-param="hpf-freq" id="knobHpfFreq"><div class="knob-indicator"></div></div>
+          <span>FREQ</span>
+        </div>
+        <div class="knob-group large">
+          <div class="knob large" data-param="hpf-res" id="knobHpfRes"><div class="knob-indicator"></div></div>
+          <span>RES</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Step Sequencer Display -->
+  <section class="sequencer" id="sequencer">
+    <div class="seq-header">
+      <h3>PATTERN</h3>
+      <div class="step-counter" id="stepCounter"></div>
+    </div>
+    <div class="seq-grid" id="seqGrid">
+      <!-- Generated by JS -->
+    </div>
+  </section>
+
+</main>
+
+<footer class="footer">
+  <p>Inspired by Scientist (Hopeton Brown) &amp; King Tubby's dub mixing techniques</p>
+  <a href="https://www.perplexity.ai/computer" target="_blank" rel="noopener noreferrer">Created with Perplexity Computer</a>
+</footer>
+
+<script src="./engine.js"></script>
+<script src="./app.js"></script>
+</body>
+</html>
