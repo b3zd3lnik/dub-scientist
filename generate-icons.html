@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Generate PWA Icons</title>
+  <style>
+    body { font-family: system-ui; padding: 20px; background: #1a1a1a; color: #fff; }
+    .icon { margin: 10px; display: inline-block; }
+    canvas { border: 1px solid #333; margin: 5px; }
+    button { padding: 10px 20px; margin: 10px; cursor: pointer; }
+  </style>
+</head>
+<body>
+  <h1>DUB SCIENTIST Icon Generator</h1>
+  <p>Click buttons to download icons</p>
+  <div id="icons"></div>
+
+  <script>
+    const sizes = [72, 96, 128, 144, 152, 192, 384, 512];
+    const container = document.getElementById('icons');
+
+    function drawIcon(ctx, size) {
+      const s = size;
+      const cx = s / 2;
+      const cy = s / 2;
+
+      // Background
+      const grad = ctx.createLinearGradient(0, 0, s, s);
+      grad.addColorStop(0, '#18181b');
+      grad.addColorStop(1, '#0a0a0b');
+
+      ctx.beginPath();
+      ctx.roundRect(0, 0, s, s, s * 0.15);
+      ctx.fillStyle = grad;
+      ctx.fill();
+
+      // Vinyl grooves
+      ctx.strokeStyle = '#2a2a2f';
+      [0.39, 0.33, 0.27, 0.21].forEach((r, i) => {
+        ctx.globalAlpha = 0.5 - i * 0.1;
+        ctx.lineWidth = 1;
+        ctx.beginPath();
+        ctx.arc(cx, cy, s * r, 0, Math.PI * 2);
+        ctx.stroke();
+      });
+      ctx.globalAlpha = 1;
+
+      // Main ring - amber
+      ctx.strokeStyle = '#e2a832';
+      ctx.lineWidth = s * 0.008;
+      ctx.shadowColor = '#e2a832';
+      ctx.shadowBlur = s * 0.02;
+      ctx.beginPath();
+      ctx.arc(cx, cy, s * 0.35, 0, Math.PI * 2);
+      ctx.stroke();
+      ctx.shadowBlur = 0;
+
+      // Echo waves - teal
+      ctx.strokeStyle = '#1a9c8f';
+      ctx.globalAlpha = 0.6;
+      ctx.lineWidth = s * 0.004;
+      ctx.beginPath();
+      ctx.arc(cx, cy, s * 0.29, 0, Math.PI * 2);
+      ctx.stroke();
+      ctx.globalAlpha = 0.4;
+      ctx.lineWidth = s * 0.003;
+      ctx.beginPath();
+      ctx.arc(cx, cy, s * 0.23, 0, Math.PI * 2);
+      ctx.stroke();
+      ctx.globalAlpha = 1;
+
+      // Center label
+      ctx.fillStyle = '#111113';
+      ctx.beginPath();
+      ctx.arc(cx, cy, s * 0.156, 0, Math.PI * 2);
+      ctx.fill();
+
+      ctx.strokeStyle = '#e2a832';
+      ctx.globalAlpha = 0.5;
+      ctx.lineWidth = s * 0.004;
+      ctx.beginPath();
+      ctx.arc(cx, cy, s * 0.146, 0, Math.PI * 2);
+      ctx.stroke();
+      ctx.globalAlpha = 1;
+
+      // Spindle
+      ctx.fillStyle = '#e2a832';
+      ctx.beginPath();
+      ctx.arc(cx, cy, s * 0.023, 0, Math.PI * 2);
+      ctx.fill();
+
+      // Sound bars
+      ctx.fillStyle = '#e2a832';
+      ctx.globalAlpha = 0.8;
+      const bars = [
+        [-0.08, 0.10],
+        [-0.05, 0.14],
+        [-0.02, 0.08],
+        [0.01, 0.16],
+        [0.04, 0.12],
+        [0.07, 0.08]
+      ];
+      bars.forEach(([x, h]) => {
+        const bw = s * 0.008;
+        const bh = s * h;
+        const bx = cx + s * x - bw / 2;
+        const by = cy - bh / 2;
+        ctx.beginPath();
+        ctx.roundRect(bx, by, bw, bh, bw / 2);
+        ctx.fill();
+      });
+      ctx.globalAlpha = 1;
+    }
+
+    function drawMaskableIcon(ctx, size) {
+      const s = size;
+      const cx = s / 2;
+      const cy = s / 2;
+      const safeZone = s * 0.4; // 80% of 50% = 40% from center is safe
+
+      // Full background (no rounded corners for maskable)
+      const grad = ctx.createLinearGradient(0, 0, s, s);
+      grad.addColorStop(0, '#18181b');
+      grad.addColorStop(1, '#0a0a0b');
+      ctx.fillStyle = grad;
+      ctx.fillRect(0, 0, s, s);
+
+      // Draw icon content scaled to safe zone
+      const scale = 0.7;
+
+      // Vinyl grooves
+      ctx.strokeStyle = '#2a2a2f';
+      [0.32, 0.27, 0.22, 0.17].forEach((r, i) => {
+        ctx.globalAlpha = 0.5 - i * 0.1;
+        ctx.lineWidth = 1;
+        ctx.beginPath();
+        ctx.arc(cx, cy, s * r, 0, Math.PI * 2);
+        ctx.stroke();
+      });
+      ctx.globalAlpha = 1;
+
+      // Main ring
+      ctx.strokeStyle = '#e2a832';
+      ctx.lineWidth = s * 0.008;
+      ctx.shadowColor = '#e2a832';
+      ctx.shadowBlur = s * 0.02;
+      ctx.beginPath();
+      ctx.arc(cx, cy, s * 0.28, 0, Math.PI * 2);
+      ctx.stroke();
+      ctx.shadowBlur = 0;
+
+      // Teal rings
+      ctx.strokeStyle = '#1a9c8f';
+      ctx.globalAlpha = 0.6;
+      ctx.lineWidth = s * 0.004;
+      ctx.beginPath();
+      ctx.arc(cx, cy, s * 0.23, 0, Math.PI * 2);
+      ctx.stroke();
+      ctx.globalAlpha = 1;
+
+      // Center
+      ctx.fillStyle = '#111113';
+      ctx.beginPath();
+      ctx.arc(cx, cy, s * 0.12, 0, Math.PI * 2);
+      ctx.fill();
+
+      // Spindle
+      ctx.fillStyle = '#e2a832';
+      ctx.beginPath();
+      ctx.arc(cx, cy, s * 0.02, 0, Math.PI * 2);
+      ctx.fill();
+
+      // Sound bars
+      ctx.fillStyle = '#e2a832';
+      ctx.globalAlpha = 0.8;
+      const bars = [
+        [-0.06, 0.08],
+        [-0.035, 0.11],
+        [-0.01, 0.06],
+        [0.015, 0.13],
+        [0.04, 0.09],
+        [0.065, 0.06]
+      ];
+      bars.forEach(([x, h]) => {
+        const bw = s * 0.007;
+        const bh = s * h;
+        const bx = cx + s * x - bw / 2;
+        const by = cy - bh / 2;
+        ctx.beginPath();
+        ctx.roundRect(bx, by, bw, bh, bw / 2);
+        ctx.fill();
+      });
+      ctx.globalAlpha = 1;
+    }
+
+    sizes.forEach(size => {
+      const div = document.createElement('div');
+      div.className = 'icon';
+      div.innerHTML = `<div>${size}x${size}</div>`;
+
+      const canvas = document.createElement('canvas');
+      canvas.width = size;
+      canvas.height = size;
+      const ctx = canvas.getContext('2d');
+      drawIcon(ctx, size);
+
+      const btn = document.createElement('button');
+      btn.textContent = 'Download';
+      btn.onclick = () => {
+        const link = document.createElement('a');
+        link.download = `icon-${size}.png`;
+        link.href = canvas.toDataURL('image/png');
+        link.click();
+      };
+
+      div.appendChild(canvas);
+      div.appendChild(btn);
+      container.appendChild(div);
+    });
+
+    // Maskable icons
+    [192, 512].forEach(size => {
+      const div = document.createElement('div');
+      div.className = 'icon';
+      div.innerHTML = `<div>${size}x${size} (maskable)</div>`;
+
+      const canvas = document.createElement('canvas');
+      canvas.width = size;
+      canvas.height = size;
+      const ctx = canvas.getContext('2d');
+      drawMaskableIcon(ctx, size);
+
+      const btn = document.createElement('button');
+      btn.textContent = 'Download';
+      btn.onclick = () => {
+        const link = document.createElement('a');
+        link.download = `icon-maskable-${size}.png`;
+        link.href = canvas.toDataURL('image/png');
+        link.click();
+      };
+
+      div.appendChild(canvas);
+      div.appendChild(btn);
+      container.appendChild(div);
+    });
+  </script>
+</body>
+</html>
