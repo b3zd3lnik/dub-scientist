@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#111113"/>
+      <stop offset="100%" style="stop-color:#0a0a0b"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" style="stop-color:#e2a832;stop-opacity:0.3"/>
+      <stop offset="100%" style="stop-color:#e2a832;stop-opacity:0"/>
+    </radialGradient>
+  </defs>
+
+  <!-- Background -->
+  <rect width="512" height="512" rx="96" fill="url(#bg)"/>
+
+  <!-- Ambient glow -->
+  <circle cx="256" cy="256" r="200" fill="url(#glow)"/>
+
+  <!-- Vinyl record rings -->
+  <circle cx="256" cy="256" r="180" fill="none" stroke="#2a2a2f" stroke-width="2"/>
+  <circle cx="256" cy="256" r="150" fill="none" stroke="#2a2a2f" stroke-width="1.5"/>
+  <circle cx="256" cy="256" r="120" fill="none" stroke="#2a2a2f" stroke-width="1"/>
+  <circle cx="256" cy="256" r="90" fill="none" stroke="#2a2a2f" stroke-width="1"/>
+
+  <!-- Center label -->
+  <circle cx="256" cy="256" r="60" fill="#18181b" stroke="#e2a832" stroke-width="3"/>
+  <circle cx="256" cy="256" r="45" fill="none" stroke="#353539" stroke-width="1"/>
+
+  <!-- Spindle hole -->
+  <circle cx="256" cy="256" r="8" fill="#e2a832"/>
+
+  <!-- VU meter bars (left side) -->
+  <rect x="80" y="180" width="12" height="40" rx="2" fill="#22c55e"/>
+  <rect x="80" y="225" width="12" height="35" rx="2" fill="#22c55e"/>
+  <rect x="80" y="265" width="12" height="30" rx="2" fill="#eab308"/>
+  <rect x="80" y="300" width="12" height="25" rx="2" fill="#ef4444"/>
+
+  <!-- Echo waves (right side) -->
+  <path d="M380 200 Q420 256 380 312" fill="none" stroke="#1a9c8f" stroke-width="4" opacity="0.8"/>
+  <path d="M400 180 Q450 256 400 332" fill="none" stroke="#1a9c8f" stroke-width="3" opacity="0.5"/>
+  <path d="M420 160 Q480 256 420 352" fill="none" stroke="#1a9c8f" stroke-width="2" opacity="0.3"/>
+
+  <!-- DUB text on label -->
+  <text x="256" y="248" font-family="sans-serif" font-size="24" font-weight="bold" fill="#e2a832" text-anchor="middle" letter-spacing="4">DUB</text>
+  <text x="256" y="278" font-family="sans-serif" font-size="14" font-weight="600" fill="#71717a" text-anchor="middle" letter-spacing="2">SCIENTIST</text>
+</svg>

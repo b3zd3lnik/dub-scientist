@@ -84,6 +84,25 @@ body {
   background: var(--color-bg);
   color: var(--color-text);
   overflow-x: hidden;
+  /* Prevent pull-to-refresh on iOS */
+  overscroll-behavior-y: contain;
+}
+
+/* PWA standalone mode adjustments */
+@media (display-mode: standalone) {
+  body {
+    -webkit-touch-callout: none;
+    -webkit-user-select: none;
+    user-select: none;
+  }
+}
+
+/* Touch improvements for iOS */
+@supports (-webkit-touch-callout: none) {
+  button, .knob, .seq-step, .btn-pattern, .btn-mute, .fader {
+    -webkit-tap-highlight-color: transparent;
+    touch-action: manipulation;
+  }
 }
 
 .grain-overlay {

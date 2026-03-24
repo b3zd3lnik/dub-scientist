@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>Generate Dub Scientist Icons</title>
+  <style>
+    body { font-family: system-ui; background: #1a1a1a; color: #fff; padding: 40px; }
+    .icons { display: flex; gap: 20px; flex-wrap: wrap; margin-top: 20px; }
+    .icon-box { text-align: center; }
+    canvas { background: #000; border-radius: 20%; }
+    button { margin-top: 10px; padding: 10px 20px; cursor: pointer; }
+    a { color: #e2a832; }
+  </style>
+</head>
+<body>
+  <h1>Dub Scientist Icon Generator</h1>
+  <p>Click the buttons below to download PNG icons for the PWA.</p>
+
+  <div class="icons">
+    <div class="icon-box">
+      <canvas id="icon192" width="192" height="192"></canvas>
+      <br><button onclick="download('icon192', 'icon-192.png')">Download 192x192</button>
+    </div>
+    <div class="icon-box">
+      <canvas id="icon512" width="512" height="512"></canvas>
+      <br><button onclick="download('icon512', 'icon-512.png')">Download 512x512</button>
+    </div>
+    <div class="icon-box">
+      <canvas id="icon180" width="180" height="180"></canvas>
+      <br><button onclick="download('icon180', 'apple-touch-icon.png')">Download Apple Touch Icon (180x180)</button>
+    </div>
+  </div>
+
+  <script>
+    function drawIcon(ctx, size) {
+      const s = size / 512; // scale factor
+
+      // Background gradient
+      const bgGrad = ctx.createLinearGradient(0, 0, size, size);
+      bgGrad.addColorStop(0, '#111113');
+      bgGrad.addColorStop(1, '#0a0a0b');
+
+      // Rounded rect background
+      const r = 96 * s;
+      ctx.beginPath();
+      ctx.roundRect(0, 0, size, size, r);
+      ctx.fillStyle = bgGrad;
+      ctx.fill();
+
+      // Ambient glow
+      const glowGrad = ctx.createRadialGradient(size/2, size/2, 0, size/2, size/2, 200*s);
+      glowGrad.addColorStop(0, 'rgba(226,168,50,0.3)');
+      glowGrad.addColorStop(1, 'rgba(226,168,50,0)');
+      ctx.fillStyle = glowGrad;
+      ctx.beginPath();
+      ctx.arc(size/2, size/2, 200*s, 0, Math.PI*2);
+      ctx.fill();
+
+      // Vinyl rings
+      ctx.strokeStyle = '#2a2a2f';
+      [180, 150, 120, 90].forEach((rad, i) => {
+        ctx.lineWidth = (2 - i*0.3) * s;
+        ctx.beginPath();
+        ctx.arc(size/2, size/2, rad*s, 0, Math.PI*2);
+        ctx.stroke();
+      });
+
+      // Center label
+      ctx.beginPath();
+      ctx.arc(size/2, size/2, 60*s, 0, Math.PI*2);
+      ctx.fillStyle = '#18181b';
+      ctx.fill();
+      ctx.strokeStyle = '#e2a832';
+      ctx.lineWidth = 3*s;
+      ctx.stroke();
+
+      // Inner ring on label
+      ctx.beginPath();
+      ctx.arc(size/2, size/2, 45*s, 0, Math.PI*2);
+      ctx.strokeStyle = '#353539';
+      ctx.lineWidth = 1*s;
+      ctx.stroke();
+
+      // Spindle hole
+      ctx.beginPath();
+      ctx.arc(size/2, size/2, 8*s, 0, Math.PI*2);
+      ctx.fillStyle = '#e2a832';
+      ctx.fill();
+
+      // VU meter bars
+      const vuColors = ['#22c55e', '#22c55e', '#eab308', '#ef4444'];
+      const vuData = [
+        {y: 180, h: 40},
+        {y: 225, h: 35},
+        {y: 265, h: 30},
+        {y: 300, h: 25}
+      ];
+      vuData.forEach((bar, i) => {
+        ctx.fillStyle = vuColors[i];
+        ctx.beginPath();
+        ctx.roundRect(80*s, bar.y*s, 12*s, bar.h*s, 2*s);
+        ctx.fill();
+      });
+
+      // Echo waves
+      const waveData = [
+        {x1: 380, x2: 420, y1: 200, y2: 312, w: 4, o: 0.8},
+        {x1: 400, x2: 450, y1: 180, y2: 332, w: 3, o: 0.5},
+        {x1: 420, x2: 480, y1: 160, y2: 352, w: 2, o: 0.3}
+      ];
+      waveData.forEach(wave => {
+        ctx.strokeStyle = `rgba(26,156,143,${wave.o})`;
+        ctx.lineWidth = wave.w * s;
+        ctx.beginPath();
+        ctx.moveTo(wave.x1*s, wave.y1*s);
+        ctx.quadraticCurveTo(wave.x2*s, size/2, wave.x1*s, wave.y2*s);
+        ctx.stroke();
+      });
+
+      // DUB text
+      ctx.fillStyle = '#e2a832';
+      ctx.font = `bold ${24*s}px sans-serif`;
+      ctx.textAlign = 'center';
+      ctx.letterSpacing = `${4*s}px`;
+      ctx.fillText('DUB', size/2, 248*s);
+
+      // SCIENTIST text
+      ctx.fillStyle = '#71717a';
+      ctx.font = `600 ${14*s}px sans-serif`;
+      ctx.letterSpacing = `${2*s}px`;
+      ctx.fillText('SCIENTIST', size/2, 278*s);
+    }
+
+    // Draw all icons
+    ['icon192', 'icon512', 'icon180'].forEach(id => {
+      const canvas = document.getElementById(id);
+      const ctx = canvas.getContext('2d');
+      drawIcon(ctx, canvas.width);
+    });
+
+    function download(canvasId, filename) {
+      const canvas = document.getElementById(canvasId);
+      const link = document.createElement('a');
+      link.download = filename;
+      link.href = canvas.toDataURL('image/png');
+      link.click();
+    }
+  </script>
+</body>
+</html>

@@ -412,3 +412,31 @@ document.addEventListener('keydown', async (e) => {
 
 // Build initial sequencer
 buildSequencer();
+
+// === SERVICE WORKER REGISTRATION ===
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', () => {
+    navigator.serviceWorker.register('./sw.js')
+      .then((reg) => {
+        console.log('Service Worker registered:', reg.scope);
+      })
+      .catch((err) => {
+        console.log('Service Worker registration failed:', err);
+      });
+  });
+}
+
+// === iOS AUDIO UNLOCK ===
+// iOS requires user interaction to start AudioContext
+let audioUnlocked = false;
+function unlockAudio() {
+  if (audioUnlocked) return;
+  if (engine.ctx && engine.ctx.state === 'suspended') {
+    engine.ctx.resume().then(() => {
+      audioUnlocked = true;
+      console.log('Audio context unlocked');
+    });
+  }
+}
+document.addEventListener('touchstart', unlockAudio, { once: true });
+document.addEventListener('click', unlockAudio, { once: true });
