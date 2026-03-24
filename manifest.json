@@ -1,0 +1,47 @@
+{
+  "name": "DUB SCIENTIST - Mixing Station",
+  "short_name": "Dub Scientist",
+  "description": "King Tubby style dub mixing station. Create authentic reggae dub sounds with tape delay, spring reverb, and classic drum patterns.",
+  "start_url": "/",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#0a0a0b",
+  "theme_color": "#e2a832",
+  "categories": ["music", "entertainment", "productivity"],
+  "icons": [
+    {
+      "src": "icons/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    },
+    {
+      "src": "icons/icon-maskable.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "maskable"
+    }
+  ],
+  shortcuts: [
+    {
+      "name": "One Drop",
+      "short_name": "One Drop",
+      "description": "Start with classic One Drop riddim",
+      "url": "/?pattern=one-drop"
+    },
+    {
+      "name": "Steppers",
+      "short_name": "Steppers",
+      "description": "Start with Steppers riddim",
+      "url": "/?pattern=steppers"
+    },
+    {
+      "name": "Rockers",
+      "short_name": "Rockers",
+      "description": "Start with Rockers riddim",
+      "url": "/?pattern=rockers"
+    }
+  ],
+  "related_applications": [],
+  "prefer_related_applications": false
+}

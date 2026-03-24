@@ -7,6 +7,29 @@ const engine = new DubEngine();
 let isInitialized = false;
 let animFrame = null;
 
+// === SERVICE WORKER REGISTRATION ===
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', async () => {
+    try {
+      const registration = await navigator.serviceWorker.register('./sw.js');
+      console.log('[PWA] Service Worker registered:', registration.scope);
+
+      // Handle updates
+      registration.addEventListener('updatefound', () => {
+        const newWorker = registration.installing;
+        newWorker.addEventListener('statechange', () => {
+          if (newWorker.state === 'installed' && navigator.serviceWorker.controller) {
+            // New version available
+            console.log('[PWA] New version available');
+          }
+        });
+      });
+    } catch (error) {
+      console.log('[PWA] Service Worker registration failed:', error);
+    }
+  });
+}
+
 // === INIT ===
 async function initApp() {
   if (isInitialized) return;
@@ -412,3 +435,31 @@ document.addEventListener('keydown', async (e) => {
 
 // Build initial sequencer
 buildSequencer();
+
+// === URL PARAMETER HANDLING ===
+// Handle pattern shortcuts from PWA manifest
+const urlParams = new URLSearchParams(window.location.search);
+const patternParam = urlParams.get('pattern');
+if (patternParam && ['one-drop', 'steppers', 'rockers'].includes(patternParam)) {
+  engine.setPattern(patternParam);
+  document.querySelectorAll('.btn-pattern').forEach(btn => {
+    btn.classList.toggle('active', btn.dataset.pattern === patternParam);
+  });
+  buildSequencer();
+}
+
+// === PWA INSTALL PROMPT ===
+let deferredPrompt = null;
+
+window.addEventListener('beforeinstallprompt', (e) => {
+  // Prevent the mini-infobar from appearing on mobile
+  e.preventDefault();
+  // Stash the event so it can be triggered later
+  deferredPrompt = e;
+  console.log('[PWA] Install prompt available');
+});
+
+window.addEventListener('appinstalled', () => {
+  deferredPrompt = null;
+  console.log('[PWA] App installed');
+});
